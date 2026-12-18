@@ -1,11 +1,18 @@
 {
   "name": "pr-watch",
-  "description": "Watch your open GitHub PRs from inside Claude Code: new comments, new PRs, CI transitions, and merges land as live events in your session, and Claude triages them for you.",
-  "version": "0.2.6",
+  "description": "Watch your open GitHub and Forgejo PRs from inside Claude Code: new comments and reviews, CI transitions, and merges land as live events in your session, and Claude triages them for you.",
+  "version": "0.3.0",
   "author": {
     "name": "Rob Hannay"
   },
-  "repository": "https://github.com/RobHannay/claude-pr-watch",
+  "repository": "https://github.com/Serisium/claude-pr-watch",
   "license": "MIT",
-  "keywords": ["github", "pull-requests", "monitor", "notifications"]
+  "keywords": [
+    "github",
+    "forgejo",
+    "gitea",
+    "pull-requests",
+    "monitor",
+    "notifications"
+  ]
 }

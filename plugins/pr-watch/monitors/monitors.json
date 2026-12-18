@@ -1,0 +1,7 @@
+[
+  {
+    "name": "pr-watch",
+    "command": "bash \"${CLAUDE_PLUGIN_ROOT}\"/scripts/watch-pr-activity.sh",
+    "description": "PR activity on this session's watched PRs"
+  }
+]
