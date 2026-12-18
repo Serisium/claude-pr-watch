@@ -1,5 +1,5 @@
 ---
-description: Arm (or re-arm) the session-scoped GitHub PR watcher, or register a PR with it. Use when the user asks to watch a PR, or if the auto-armed watcher was stopped and should be restarted.
+description: Register a PR with the session-scoped PR watcher (GitHub or Forgejo), or arm it by hand where its plugin monitor isn't running. Use when the user asks to watch a PR, or if the watcher was stopped and should be restarted.
 ---
 
 # Session-scoped PR watcher
@@ -8,17 +8,19 @@ The watcher monitors only the PRs **this session registers** — not all of the 
 
 ## Arming
 
-1. If a Monitor running `watch-pr-activity.sh` is already active in this session, don't arm another — just register PRs (below).
-2. Check dependencies: `gh` (authenticated) and `jq` on PATH. If missing, tell the user and stop.
+The plugin's monitor runs the watcher for the whole session and follows the watchlist the session-start hook named, so usually there is nothing to arm: just register PRs (below). Arm by hand only when that monitor isn't running (for example with `claude -p`, where plugin monitors don't start):
+
+1. If a monitor or Monitor running `watch-pr-activity.sh` is already active in this session, don't arm another — just register PRs (below).
+2. Check dependencies: `jq`, plus `gh` (authenticated) for GitHub or a Forgejo host in `~/.config/claude-pr-watch/forges`. If missing, tell the user and stop.
 3. Use the per-session watchlist path from the session-start hook context if present; otherwise create an empty file in your scratchpad.
 4. Call the Monitor tool with:
    - `command`: `WATCH_LIST=<absolute watchlist path> bash "${CLAUDE_PLUGIN_ROOT}/scripts/watch-pr-activity.sh"`
    - `description`: `PR activity on session-registered PRs`
-   - `persistent`: `true`
+   - `persistent`: `true` if your Monitor tool offers it; otherwise the longest `timeout_ms` it allows, re-armed with the same command when it expires
 
 ## Registering PRs — be trigger-happy
 
-Append a line (`owner/repo#123` or a PR URL) to the watchlist whenever a specific PR comes up:
+Append a line (the PR URL, or `owner/repo#123` for GitHub) to the watchlist whenever a specific PR comes up. When you open a PR, give the user its link too:
 
 - you open or update a PR
 - the user links, mentions, or asks about one

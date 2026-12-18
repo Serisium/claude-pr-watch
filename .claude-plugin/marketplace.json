@@ -1,13 +1,13 @@
 {
   "name": "claude-pr-watch",
   "owner": {
-    "name": "Rob Hannay"
+    "name": "Serisium"
   },
   "plugins": [
     {
       "name": "pr-watch",
       "source": "./plugins/pr-watch",
-      "description": "Live PR watching inside Claude Code sessions: comments, new PRs, CI changes, merges — auto-armed every session via a SessionStart hook."
+      "description": "Live PR watching inside Claude Code sessions, for GitHub and Forgejo: comments, reviews, CI changes, merges \u2014 a plugin monitor per session, with PRs registered as they come up."
     }
   ]
 }
